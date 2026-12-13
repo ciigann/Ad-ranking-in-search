@@ -46,3 +46,13 @@
 1. Убедитесь, что у вас установлены необходимые библиотеки:
    ```bash
    pip install numpy pandas scikit-learn lightgbm xgboost catboost tqdm jupyter
+2. Скачайте данные. Поскольку файлы весят много (самый большой — около 186 МБ), они добавлены в репозиторий через **Git LFS**. Чтобы скачать их, выполните:
+   ```bash
+   git lfs install
+   git lfs pull
+   ```
+3. Откройте и последовательно запустите все ячейки в `decision.ipynb`.
+4. После выполнения ноутбука сформируется файл `submission.csv`. Для создания финального файла для загрузки на платформу выполните:
+   ```bash
+   python pack_submission.py submission.csv --candidates test.csv.gz --output submission-top10.txt
+   ```
